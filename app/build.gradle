@@ -47,3 +47,11 @@ android {
         }
     }
 }
+
+androidComponents {
+    onVariants(selector().withBuildType('onestore')) { variant ->
+        variant.outputs.each { output ->
+            output.versionCode.set(106)
+        }
+    }
+}
