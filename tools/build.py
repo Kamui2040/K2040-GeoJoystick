@@ -207,18 +207,25 @@ def write_local_properties(sdk: Path) -> None:
 def run_build(gradle: Path, java_home: Path, variant: str) -> Path:
     environment = os.environ.copy()
     environment["JAVA_HOME"] = str(java_home)
-    task = "assembleDebug" if variant == "debug" else "assembleRelease"
+    tasks_by_variant = {
+        "debug": "assembleDebug",
+        "release": "assembleRelease",
+        "onestore": "assembleOnestore",
+    }
+    tasks = ["clean"]
+    if variant == "onestore":
+        tasks.append("lintOnestore")
+    tasks.append(tasks_by_variant[variant])
     command = [
         str(gradle),
         "--no-daemon",
-        "clean",
-        task,
+        *tasks,
     ]
     print("Running:", " ".join(command))
     subprocess.run(command, cwd=ROOT, env=environment, check=True)
     if variant == "debug":
         apk = ROOT / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"
-    else:
+    elif variant == "release":
         apk = (
             ROOT
             / "app"
@@ -228,6 +235,16 @@ def run_build(gradle: Path, java_home: Path, variant: str) -> Path:
             / "release"
             / "app-release-unsigned.apk"
         )
+    else:
+        apk = (
+            ROOT
+            / "app"
+            / "build"
+            / "outputs"
+            / "apk"
+            / "onestore"
+            / "app-onestore-unsigned.apk"
+        )
     if not apk.exists():
         fail(f"Build completed but APK was not found: {apk}")
     return apk
@@ -236,11 +253,12 @@ def run_build(gradle: Path, java_home: Path, variant: str) -> Path:
 def publish(apk: Path, variant: str) -> None:
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    output_name = (
-        "GeoJoystick-debug.apk"
-        if variant == "debug"
-        else "GeoJoystick-release-unsigned.apk"
-    )
+    output_names = {
+        "debug": "GeoJoystick-debug.apk",
+        "release": "GeoJoystick-release-unsigned.apk",
+        "onestore": "GeoJoystick-onestore-unsigned.apk",
+    }
+    output_name = output_names[variant]
     output = dist / output_name
     shutil.copy2(apk, output)
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
@@ -255,9 +273,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--variant",
-        choices=("debug", "release"),
+        choices=("debug", "release", "onestore"),
         default="debug",
-        help="Build the debug APK (default) or unsigned release APK.",
+        help="Build the debug APK (default), unsigned release APK, or ONE Store APK.",
     )
     return parser.parse_args()
 

@@ -710,13 +710,15 @@ public final class MainActivity extends Activity {
                 () -> showLicensePage(false)), innerRow());
         body.addView(welcomeNavigationRow(t(R.string.ui_053),
                 this::showSourcesPage), innerRow());
-        body.addView(welcomeNavigationRow(t(R.string.ui_054),
-                () -> openExternalUrl("https://ko-fi.com/k2040")), innerRow());
+        if (!BuildConfig.KOFI_URL.isEmpty()) {
+            body.addView(welcomeNavigationRow(t(R.string.ui_054),
+                    () -> openExternalUrl(BuildConfig.KOFI_URL)), innerRow());
 
-        TextView disclosure = text(supportDisclosureText(), 9, palette.textDim, false);
-        disclosure.setGravity(Gravity.CENTER);
-        disclosure.setPadding(dp(10), dp(5), dp(10), dp(2));
-        body.addView(disclosure, innerRow());
+            TextView disclosure = text(supportDisclosureText(), 9, palette.textDim, false);
+            disclosure.setGravity(Gravity.CENTER);
+            disclosure.setPadding(dp(10), dp(5), dp(10), dp(2));
+            body.addView(disclosure, innerRow());
+        }
 
         modal.addView(bodyScroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));

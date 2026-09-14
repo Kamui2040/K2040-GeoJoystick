@@ -71,6 +71,16 @@ dist/GeoJoystick-debug.apk
 dist/SHA256SUMS.txt
 ```
 
+The additional ONE Store build keeps the normal app unchanged while omitting its
+in-app Ko-fi action and support disclosure:
+
+```sh
+python3 tools/build.py --variant onestore
+```
+
+This runs Android lint for the ONE Store variant and writes the unsigned APK to
+`dist/GeoJoystick-onestore-unsigned.apk`.
+
 For the reproducibility/signing requirements used by release work and F-Droid developer-binary verification, see `FDROID_NOTES.md`.
 
 Maintainer release validation is performed on Linux/Bazzite. The public source remains machine-independent, but other host environments are not part of the maintained release-validation path.

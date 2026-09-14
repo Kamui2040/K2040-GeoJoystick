@@ -13,6 +13,7 @@ android {
         targetSdk 36
         versionCode 105
         versionName '0.1.5'
+        buildConfigField 'String', 'KOFI_URL', '"https://ko-fi.com/k2040"'
     }
 
     buildTypes {
@@ -22,6 +23,12 @@ android {
             }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+
+        onestore {
+            initWith release
+            matchingFallbacks = ['release']
+            buildConfigField 'String', 'KOFI_URL', '""'
         }
     }
 
