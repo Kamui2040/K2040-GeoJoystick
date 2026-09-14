@@ -1,6 +1,6 @@
 # Project Context
 
-Updated: 2026-09-04
+Updated: 2026-09-14
 
 ## Purpose
 
@@ -71,6 +71,8 @@ Public builds must remain reproducible from public source without private infras
 ## Current development state
 
 No post-v0.1.5 runtime release is accepted on `main`. Documentation, metadata, governance, and future development can advance independently without changing the canonical v0.1.5 release identity.
+
+The ONE Store build uses the separate `onestore` variant, which omits the in-app Ko-fi support link and uses version code 106 so it can update the published version without changing the normal release build. The policy-compliant binary has been submitted to ONE Store and is awaiting approval. Source: `feature/onestore-build-variant` commit `157b490df886b1c6c0fdfbe387c42a4eb096d944`.
 
 Public issues and pull requests may track technical bugs, compatibility work, localization, reproducibility, and other contributor-relevant changes. Maintainer-only planning, private QA evidence, signing material, and local workspace state do not belong in this file.
 
